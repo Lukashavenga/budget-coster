@@ -1,0 +1,57 @@
+# Publishes the public demo (a static, local-only build with made-up data) to GitHub Pages:
+# https://lukashavenga.github.io/budget-coster/
+#
+# - Push to main → build the demo (`npm run build:demo`) and deploy it.
+# - "Run workflow" button → the same, for whichever branch you pick.
+#
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# The demo never calls the API, so it needs no secrets and touches no production data.
+name: Demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Only the public repository publishes the demo (private repos on the free plan have no Pages).
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the demo
+        run: npm run build:demo
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build-demo
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Concept: install and home-screen shortcut</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style id="base">/*BASE START*/
+/* Shared tokens copied from src/styles.css (inlined into each mockup by build.js). */
+:root{--bg:#050807;--ink:#e8ece9;--ink-2:#c5cdc7;--ink-3:#a3ada6;--muted:#7d8981;--rule:#232c26;--rule-2:#1c241f;--amber:#e0a458;--accent:#8fb8a0;--accent-strong:#6fbf92;
+--serif:'IvyPresto Display','Instrument Serif',Georgia,serif;--sans:Geist,'Instrument Sans',system-ui,sans-serif;--label:'Bricolage Grotesque',Geist,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:7px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:844px;width:390px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased;position:relative}
+.fog{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fog span{position:absolute;border-radius:50%}
+.fog .f1{left:-10%;top:-30%;width:70%;height:80%;background:#16301f;filter:blur(140px);opacity:.75}
+.fog .f2{right:-15%;top:25%;width:55%;height:70%;background:#0f2418;filter:blur(150px);opacity:.75}
+.fog .f3{left:30%;bottom:-35%;width:60%;height:60%;background:#1b2a21;filter:blur(160px);opacity:.75}
+.fog .v{inset:0;border-radius:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.glass{border-radius:var(--r);background:rgba(18,27,22,.42);border:1px solid rgba(170,200,180,.09);border-bottom:4px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -24px rgba(0,0,0,.9)}
+.btn{height:38px;padding:0 14px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);border-bottom:3px solid rgba(0,0,0,.6);background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-family:var(--sans)}
+.btn-sm{height:34px;padding:0 12px}
+.btn-primary{background:var(--ink);border:0;border-bottom:3px solid #a9b4ad;color:#0a0e0b;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.mono{font-family:var(--mono)}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--ink);border-bottom:3px solid #a9b4ad;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;color:#0a0e0b;flex:none}
+.privacy-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border-radius:6px;border:1px solid var(--rule);background:transparent;color:var(--ink-3);font-size:12px;white-space:nowrap}
+.nav-badge{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-strong);color:#06110b;font-family:var(--mono);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.new{position:absolute;z-index:9;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#0a0e0b;background:var(--accent-strong);border-radius:3px;padding:2px 5px}
+
+/*BASE END*/</style>
+<style>
+.status{height:47px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 6px;font-family:var(--sans);font-weight:600;font-size:15px;color:var(--ink)}
+.quick{flex:1;padding:6px 16px 0;display:flex;flex-direction:column;gap:14px;opacity:.55}
+.qh{display:flex;justify-content:space-between;align-items:center}
+.qh h1{margin:4px 0 0;font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.4px;line-height:1}
+.qh h1 i{font-style:italic}
+.ql{padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end}
+.ql .big{font-family:var(--serif);font-size:36px;line-height:1}
+.amount{text-align:center;padding-top:6px}
+.amount .v{font-family:var(--serif);font-size:68px;color:var(--muted);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{height:38px;padding:0 14px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);border-bottom-width:3px;background:rgba(255,255,255,.04);font-family:var(--label);font-size:15px;display:inline-flex;align-items:center}
+.chip.on{background:var(--ink);color:#0a0e0b;font-weight:600}
+.scrim{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:12px;right:12px;bottom:34px;z-index:4;padding:18px;display:flex;flex-direction:column;gap:12px;background:rgba(12,19,15,.95)}
+.sheet h2{margin:0;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.sheet p{margin:0;color:var(--ink-3);font-size:13px;line-height:1.5}
+.icon-row{display:flex;gap:14px;align-items:center}
+.appicon{width:60px;height:60px;border-radius:14px;background:var(--ink);border-bottom:4px solid #a9b4ad;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:28px;color:#0a0e0b;flex:none}
+.steps{display:flex;flex-direction:column;gap:8px;margin:2px 0}
+.step{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--ink-2)}
+.n{width:22px;height:22px;border-radius:6px;border:1px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;color:var(--muted);flex:none}
+.share{display:inline-flex;width:18px;height:18px;vertical-align:-4px}
+.share svg{width:18px;height:18px;stroke:var(--accent);fill:none;stroke-width:1.7}
+.short{border-top:1px solid var(--rule);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.menu{display:flex;flex-direction:column;border:1px solid rgba(170,200,180,.12);border-radius:10px;overflow:hidden}
+.menu div{padding:10px 12px;font-size:14px;display:flex;justify-content:space-between;border-bottom:1px solid var(--rule-2)}
+.menu div:last-child{border-bottom:0}
+.menu span{color:var(--muted);font-family:var(--mono);font-size:11px}
+.row{display:flex;gap:8px;justify-content:flex-end}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(232,236,233,.55);z-index:6}
+</style></head>
+<body><div class="fog"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="v"></span></div>
+<div class="app">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="quick">
+    <div class="qh"><div><div class="eyebrow">Fri 27 Nov · Day 4/30</div><h1>Quick <i>add</i></h1></div><span class="btn btn-sm">Full budget</span></div>
+    <div class="glass ql"><div><div style="font-size:12px;color:var(--muted)">Day-to-day left</div><div class="big" style="margin-top:8px">€660</div></div><div class="mono" style="text-align:right"><span style="color:var(--accent)">€24</span> / day<div style="font-size:12px;color:var(--muted)">for 27 days</div></div></div>
+    <div class="amount"><div style="font-size:12px;color:var(--muted)">Amount</div><div class="v">€0,00</div></div>
+    <div class="chips"><span class="chip on">Food</span><span class="chip">Eating out &amp; take-away</span><span class="chip">Clothing</span></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="glass sheet">
+    <div class="icon-row"><div class="appicon">€</div><div><h2>Keep it one tap away</h2><p style="margin-top:4px">Put Coster on your home screen. It opens straight into Quick add, full screen, no browser bar.</p></div></div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span>Tap <span class="share"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11v9h12v-9"/></svg></span> Share in Safari</div>
+      <div class="step"><span class="n">2</span>Choose <b style="color:var(--ink)">Add to Home Screen</b></div>
+    </div>
+    <div class="short">
+      <div class="eyebrow" style="font-size:11px">On Android: long-press the icon</div>
+      <div class="menu"><div>Add spend <span>#/add</span></div><div>Review bank rows <span>#/review</span></div></div>
+    </div>
+    <div class="row"><span class="btn btn-sm">Not now</span><span class="btn btn-sm btn-primary">Got it</span></div>
+  </div>
+  <div class="home"></div>
+</div>
+<span class="new" style="left:16px;top:52px">concept · standalone, safe-area top</span>
+</body></html>

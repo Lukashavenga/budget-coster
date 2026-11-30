@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>Concept: weekend payday</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+/*BASE START*/
+/* Shared tokens copied from src/styles.css (inlined into each mockup by build.js). */
+:root{--bg:#050807;--ink:#e8ece9;--ink-2:#c5cdc7;--ink-3:#a3ada6;--muted:#7d8981;--rule:#232c26;--rule-2:#1c241f;--amber:#e0a458;--accent:#8fb8a0;--accent-strong:#6fbf92;
+--serif:'IvyPresto Display','Instrument Serif',Georgia,serif;--sans:Geist,'Instrument Sans',system-ui,sans-serif;--label:'Bricolage Grotesque',Geist,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:7px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:844px;width:390px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased;position:relative}
+.fog{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fog span{position:absolute;border-radius:50%}
+.fog .f1{left:-10%;top:-30%;width:70%;height:80%;background:#16301f;filter:blur(140px);opacity:.75}
+.fog .f2{right:-15%;top:25%;width:55%;height:70%;background:#0f2418;filter:blur(150px);opacity:.75}
+.fog .f3{left:30%;bottom:-35%;width:60%;height:60%;background:#1b2a21;filter:blur(160px);opacity:.75}
+.fog .v{inset:0;border-radius:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.glass{border-radius:var(--r);background:rgba(18,27,22,.42);border:1px solid rgba(170,200,180,.09);border-bottom:4px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -24px rgba(0,0,0,.9)}
+.btn{height:38px;padding:0 14px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);border-bottom:3px solid rgba(0,0,0,.6);background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-family:var(--sans)}
+.btn-sm{height:34px;padding:0 12px}
+.btn-primary{background:var(--ink);border:0;border-bottom:3px solid #a9b4ad;color:#0a0e0b;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.mono{font-family:var(--mono)}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--ink);border-bottom:3px solid #a9b4ad;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;color:#0a0e0b;flex:none}
+.privacy-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border-radius:6px;border:1px solid var(--rule);background:transparent;color:var(--ink-3);font-size:12px;white-space:nowrap}
+.nav-badge{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-strong);color:#06110b;font-family:var(--mono);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.new{position:absolute;z-index:9;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#0a0e0b;background:var(--accent-strong);border-radius:3px;padding:2px 5px}
+/* Phone top bar as in tonight's before shots (Shell at <=760px). */
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--rule-2);background:rgba(5,8,7,.6)}
+.top .brand-mark{width:28px;height:28px}
+.top .nav{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.top .nav span{padding:6px 9px;border-radius:6px;color:var(--ink-3);font-size:15px}
+.top .nav span.on{background:rgba(255,255,255,.06);color:var(--ink);font-weight:600}
+.pane{padding:16px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.h1{margin:0;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.6px}
+.notice{font-size:13px;color:var(--accent)}.notice.err{color:var(--amber)}
+.amber{color:var(--amber)}.accent{color:var(--accent-strong)}.muted{color:var(--muted)}
+.sel{height:34px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:13px;color:var(--ink-2)}
+.sel.sug{border-color:rgba(111,191,146,.45);color:var(--ink)}
+.sel::after{content:'▾';color:var(--muted);font-size:10px}
+.toggle{width:40px;height:24px;border-radius:12px;background:#2a332d;position:relative;flex:none}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfd6d1;transition:none}
+.toggle.on{background:var(--accent-strong)}.toggle.on::after{left:19px;background:#eef3ef}
+.card{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-family:var(--label);font-size:18px;font-weight:600}
+.card p{margin:0;color:var(--ink-3);font-size:13.5px;line-height:1.5}
+.callout{border:1px dashed rgba(111,191,146,.45);border-radius:var(--r);padding:10px 12px;font-size:12.5px;color:var(--ink-2);line-height:1.45;background:rgba(111,191,146,.05)}
+.callout.amber{border-color:rgba(224,164,88,.5);background:rgba(224,164,88,.06)}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:8px 16px 10px;background:linear-gradient(180deg,rgba(5,8,7,0),rgba(5,8,7,.96) 35%);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+
+/*BASE END*/
+.daysel{height:38px;border-radius:var(--r);border:1px solid rgba(170,200,180,.18);background:rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:14px;padding:0 10px 0 14px;font-size:15px}
+.daysel::after{content:'⌄';color:var(--ink-3)}
+.optrow{display:flex;gap:12px;align-items:flex-start}
+.optrow .txt{display:flex;flex-direction:column;gap:3px}
+.optrow b{font-weight:500;font-size:14px;color:var(--ink)}
+.optrow small{font-size:12.5px;color:var(--ink-3);line-height:1.45}
+.cal{display:flex;flex-direction:column;gap:0;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.cal div{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:8px 12px;font-size:13px;border-bottom:1px solid var(--rule-2)}
+.cal div:last-child{border-bottom:0}
+.cal .k{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;padding-top:1px}
+.cal .moved{background:rgba(111,191,146,.07)}
+.cal .moved .v b{color:var(--accent-strong);font-weight:600}
+.dim{opacity:.45}
+</style></head><body>
+<div class="fog"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="v"></span></div>
+<div class="app">
+  <div class="top"><div class="brand-mark">€</div><div class="nav"><span>Budget</span><span>Quick add</span><span>Revi</span></div>
+    <span class="privacy-btn">◉ In</span><span class="privacy-btn">◉ Out</span></div>
+  <div class="pane">
+    <section class="glass card dim" style="padding-top:10px"><p>Renaming changes the name in every month, so your history reads the same. Colour, order, day-to-day and removing apply from December 2026 onwards.</p></section>
+    <section class="glass card">
+      <h2>Payday</h2>
+      <p>Each budget month runs from payday to the day before the next one, and is named after the month it ends in.</p>
+      <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-2)">Salary arrives on day <span class="daysel">24</span></div>
+      <div class="optrow"><span class="toggle on" style="margin-top:2px"></span>
+        <span class="txt"><b>Paid early when it’s a weekend</b><small>If the 24th is a Saturday or Sunday, salary comes the Friday before, so the new month starts that Friday.</small></span></div>
+      <div class="cal">
+        <div><span class="k">This month</span><span class="v">24 Nov – 23 Dec <span class="muted">· December</span></span></div>
+        <div class="moved"><span class="k">Next</span><span class="v">24 Dec – 21 Jan <span class="muted">· January</span><br><b>Fri 22 Jan</b> <span class="muted">— the 24th is a Sunday</span></span></div>
+        <div><span class="k">Then</span><span class="v">22 Jan – 23 Feb <span class="muted">· February</span></span></div>
+      </div>
+      <p style="font-size:12px">Spends you already logged keep their month. Only where new bank rows and quick adds land changes.</p>
+    </section>
+    <section class="glass card dim"><h2>Haptics</h2><p>Light taps on the keypad, a confirming pulse when a spend is saved, and a firmer double buzz when it puts a line over plan.</p></section>
+  </div>
+</div>
+<div class="cap">Concept · Settings › Payday with the weekend rule on</div>
+</body></html>

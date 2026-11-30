@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Concept: phone tab bar</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style id="base">/*BASE START*/
+/* Shared tokens copied from src/styles.css (inlined into each mockup by build.js). */
+:root{--bg:#050807;--ink:#e8ece9;--ink-2:#c5cdc7;--ink-3:#a3ada6;--muted:#7d8981;--rule:#232c26;--rule-2:#1c241f;--amber:#e0a458;--accent:#8fb8a0;--accent-strong:#6fbf92;
+--serif:'IvyPresto Display','Instrument Serif',Georgia,serif;--sans:Geist,'Instrument Sans',system-ui,sans-serif;--label:'Bricolage Grotesque',Geist,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:7px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:844px;width:390px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased;position:relative}
+.fog{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fog span{position:absolute;border-radius:50%}
+.fog .f1{left:-10%;top:-30%;width:70%;height:80%;background:#16301f;filter:blur(140px);opacity:.75}
+.fog .f2{right:-15%;top:25%;width:55%;height:70%;background:#0f2418;filter:blur(150px);opacity:.75}
+.fog .f3{left:30%;bottom:-35%;width:60%;height:60%;background:#1b2a21;filter:blur(160px);opacity:.75}
+.fog .v{inset:0;border-radius:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.glass{border-radius:var(--r);background:rgba(18,27,22,.42);border:1px solid rgba(170,200,180,.09);border-bottom:4px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -24px rgba(0,0,0,.9)}
+.btn{height:38px;padding:0 14px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);border-bottom:3px solid rgba(0,0,0,.6);background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-family:var(--sans)}
+.btn-sm{height:34px;padding:0 12px}
+.btn-primary{background:var(--ink);border:0;border-bottom:3px solid #a9b4ad;color:#0a0e0b;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.mono{font-family:var(--mono)}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--ink);border-bottom:3px solid #a9b4ad;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;color:#0a0e0b;flex:none}
+.privacy-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border-radius:6px;border:1px solid var(--rule);background:transparent;color:var(--ink-3);font-size:12px;white-space:nowrap}
+.nav-badge{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-strong);color:#06110b;font-family:var(--mono);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.new{position:absolute;z-index:9;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#0a0e0b;background:var(--accent-strong);border-radius:3px;padding:2px 5px}
+
+/*BASE END*/</style>
+<style>
+.top{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(170,200,180,.07);background:rgba(5,9,7,.45)}
+.top .name{font-family:var(--serif);font-size:20px}
+.top .name i{font-style:italic;color:var(--ink-2)}
+.top .pv{margin-left:auto;display:flex;gap:4px}
+.main{flex:1;overflow:hidden;padding:16px 12px 0;display:flex;flex-direction:column;gap:14px}
+.month h1{margin:6px 0 0;font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.6px;display:flex;align-items:center;gap:12px}
+.month h1 i{color:var(--ink-3)}
+.arrow{width:32px;height:32px;border-radius:var(--r);border:1px solid var(--rule);display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:16px;font-family:var(--sans)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:14px}
+.stat .l{font-size:12px;color:var(--muted)}
+.stat .v{font-family:var(--serif);font-size:28px;line-height:1.1;margin-top:6px}
+.stat .s{font-size:12px;color:var(--muted);margin-top:4px}
+.grp{padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--rule-2)}
+.grp b{font-family:var(--label);font-size:16px;font-weight:600}
+.grp .c{font-size:12px;color:var(--muted)}
+.grp .r{margin-left:auto;font-family:var(--mono)}
+.sw{width:6px;height:22px;border-radius:2px}
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:8px 6px calc(10px + 24px);background:rgba(7,11,9,.86);border-top:1px solid rgba(170,200,180,.09);backdrop-filter:blur(24px)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:11px;font-family:var(--sans);position:relative;height:46px;justify-content:flex-end}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on::after{content:'';position:absolute;top:-8px;width:18px;height:2px;border-radius:1px;background:var(--accent)}
+.tab .nav-badge{position:absolute;top:-2px;left:calc(50% + 6px);height:16px;min-width:18px;font-size:10px}
+.add{width:54px;height:54px;border-radius:14px;background:var(--ink);border-bottom:4px solid #a9b4ad;color:#0a0e0b;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:300;margin:-18px auto 0;box-shadow:0 10px 24px -8px rgba(0,0,0,.9)}
+.tab.addt{color:var(--ink-2)}
+.home{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(232,236,233,.55);z-index:6}
+</style></head>
+<body><div class="fog"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="v"></span></div>
+<div class="app">
+  <div class="top">
+    <span class="brand-mark">€</span><span class="name">Coster <i>Budget</i></span>
+    <span class="pv"><span class="privacy-btn">◉ In</span><span class="privacy-btn">◉ Out</span></span>
+  </div>
+  <div class="main">
+    <div class="month">
+      <div class="eyebrow">24 Nov — 23 Dec · Day 4/30</div>
+      <h1><span class="arrow">‹</span>December <i>2026</i><span class="arrow">›</span></h1>
+    </div>
+    <div class="stats">
+      <div class="glass stat"><div class="l">Income</div><div class="v">€3.500</div><div class="s">payday 24 Nov</div></div>
+      <div class="glass stat"><div class="l">Planned</div><div class="v">€2.808</div><div class="s">19 lines</div></div>
+      <div class="glass stat"><div class="l">Salary not yet planned</div><div class="v">€692</div><div class="s">salary – plan</div></div>
+      <div class="glass stat"><div class="l">Spent so far</div><div class="v">€96,40</div><div class="s">3% of plan</div></div>
+    </div>
+    <div class="glass" style="padding:0">
+      <div class="grp"><span class="sw" style="background:var(--accent-strong)"></span><b>Income</b><span class="c">1 source</span><span class="r">€3.500</span></div>
+      <div class="grp"><span class="sw" style="background:#6E9BD1"></span><b>Housing</b><span class="c">7 lines</span><span class="r">€1.545</span></div>
+      <div class="grp"><span class="sw" style="background:#7FC29B"></span><b>Groceries</b><span class="c">4 lines</span><span class="r">€490</span></div>
+      <div class="grp"><span class="sw" style="background:#D9B45A"></span><b>Savings &amp; debt</b><span class="c">1 line</span><span class="r">€400</span></div>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Main">
+    <div class="tab on"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 10v10"/></svg>Budget</div>
+    <div class="tab"><svg viewBox="0 0 24 24"><path d="M4 13l3-8h10l3 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></svg><span class="nav-badge">4</span>Review</div>
+    <div class="tab addt"><div class="add">+</div>Add</div>
+    <div class="tab"><svg viewBox="0 0 24 24"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Groceries</div>
+    <div class="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Settings</div>
+  </nav>
+  <div class="home"></div>
+</div>
+<span class="new" style="right:12px;bottom:96px">concept · all five fit, badge visible</span>
+</body></html>

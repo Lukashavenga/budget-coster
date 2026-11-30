@@ -1,0 +1,39 @@
+{
+  "name": "coster-budget",
+  "version": "0.2.0",
+  "description": "Monthly household budget planner with bank-statement reconciliation and end-to-end encrypted sync. Runs on Cloudflare Pages + D1.",
+  "license": "MIT",
+  "homepage": "https://lukashavenga.github.io/budget-coster/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lukashavenga/budget-coster.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:demo": "vite --mode demo",
+    "build": "tsc --noEmit && vite build",
+    "build:demo": "tsc --noEmit && vite build --mode demo",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview",
+    "cf:dev": "npm run build && wrangler pages dev",
+    "cf:migrate": "wrangler d1 migrations apply coster-budget --remote",
+    "cf:deploy": "npm run build && wrangler pages deploy",
+    "typecheck:functions": "tsc -p functions --noEmit"
+  },
+  "dependencies": {
+    "better-auth": "1.7.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261107.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react-swc": "^3.10.2",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.5",
+    "wrangler": "^4.158.0"
+  }
+}

@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run cf:dev`. LOCAL_DEV=1 writes sign-in codes to the terminal
+# instead of emailing them and skips the Turnstile bot check. Never set LOCAL_DEV in production.
+LOCAL_DEV=1
+BETTER_AUTH_SECRET=local-dev-secret-change-me-0123456789abcdef

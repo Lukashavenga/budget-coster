@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>Backup share</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"><style>
+:root{--bg:#050807;--ink:#e8ece9;--ink-2:#c5cdc7;--ink-3:#a3ada6;--muted:#7d8981;--rule:#232c26;--rule-2:#1c241f;
+--amber:#e0a458;--accent:#8fb8a0;--accent-strong:#6fbf92;--serif:'IvyPresto Display','Instrument Serif',Georgia,serif;
+--sans:Geist,system-ui,sans-serif;--label:'Bricolage Grotesque',Geist,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:7px;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:844px;width:390px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased;position:relative}
+button{font:inherit;color:inherit}
+.fog{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}.fog span{position:absolute;border-radius:50%}
+.fog .f1{left:-10%;top:-30%;width:70%;height:80%;background:#16301f;filter:blur(140px);opacity:.75}
+.fog .f2{right:-15%;top:25%;width:55%;height:70%;background:#0f2418;filter:blur(150px);opacity:.75}
+.fog .f3{left:30%;bottom:-35%;width:60%;height:60%;background:#1b2a21;filter:blur(160px);opacity:.75}
+.fog .vg{inset:0;border-radius:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+.glass{border-radius:var(--r);background:rgba(18,27,22,.42);border:1px solid rgba(170,200,180,.09);border-bottom:4px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -24px rgba(0,0,0,.9)}
+.btn{height:38px;padding:0 14px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);border-bottom:3px solid rgba(0,0,0,.6);background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn-primary{background:var(--ink);border:0;border-bottom:3px solid #a9b4ad;color:#0a0e0b;font-weight:600}
+.btn-sm{height:34px;padding:0 12px}
+.link-btn{border:0;background:none;color:var(--ink);text-decoration:underline;padding:0;font-size:13px}
+.muted{color:var(--muted)}.accent{color:var(--accent-strong)}.mono{font-family:var(--mono)}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}.eyebrow.small{font-size:11px}
+.head-stack{display:flex;flex-direction:column;gap:6px}.head-stack.tight{gap:2px}.head-stack.end{align-items:flex-end;gap:4px}
+.stat-label{font-size:12px;color:var(--muted)}
+.quick{position:relative;z-index:1;width:100%;height:844px;padding:18px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.quick-head{display:flex;justify-content:space-between;align-items:center}
+.quick-head h1{margin:0;font-family:var(--serif);font-size:32px;font-weight:400;letter-spacing:-.4px;line-height:1}
+.quick-left{padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end}
+.quick-left .big{font-family:var(--serif);font-size:36px;line-height:1}
+.per-day{font-family:var(--mono);font-size:15px}
+.amount{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0 2px}
+.amount .v{font-family:var(--serif);font-size:50px;letter-spacing:-1px;line-height:1}.amount .v.zero{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{height:36px;padding:0 13px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);border-bottom-width:3px;background:rgba(255,255,255,.04);color:var(--ink);font-family:var(--label);font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--ink-2);background:var(--ink);color:#0a0e0b;font-weight:600}.chip.more{color:var(--ink-3)}
+.keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto}
+.key{height:44px;border-radius:var(--r);border:1px solid rgba(170,200,180,.08);border-bottom:3px solid rgba(0,0,0,.55);background:rgba(255,255,255,.035);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);color:var(--ink);font-family:var(--mono);font-size:22px}
+.save{height:50px;font-size:16px;border-bottom-width:4px;width:100%}
+.save.done{background:var(--accent-strong);border-bottom-color:#4a8c67;color:#06110b}
+.feedback{display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}.feedback b{color:var(--accent-strong);font-weight:500}
+.sync-notice{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:var(--r);background:rgba(224,164,88,.1);border:1px solid rgba(224,164,88,.3);color:var(--amber);font-size:13px;line-height:1.4}
+.backup-nudge{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 12px;border-radius:var(--r);background:rgba(111,191,146,.07);border:1px solid rgba(111,191,146,.28);color:var(--ink-2);font-size:13px;line-height:1.35}
+.backup-nudge b{color:var(--accent-strong);font-weight:600}
+.callout{position:absolute;z-index:9;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#06110b;background:#e8ece9;padding:3px 6px;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.sidebar{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid rgba(170,200,180,.07);background:rgba(5,9,7,.45)}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--ink);border-bottom:3px solid #a9b4ad;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;color:#0a0e0b;flex:none}
+.nav{display:flex;gap:2px;overflow:hidden}.nav a{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:var(--r);color:var(--ink-3);font-size:14px;text-decoration:none;white-space:nowrap}
+.nav a.on{background:rgba(255,255,255,.05);color:var(--ink);font-weight:600}
+.nav-badge{font-family:var(--mono);font-size:10px;background:var(--accent-strong);color:#06110b;border-radius:9px;padding:1px 6px}
+.main{position:relative;z-index:1;padding:18px 12px 24px;display:flex;flex-direction:column;gap:16px}
+</style></head><body>
+<div class="fog" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="vg"></span></div>
+
+<style>
+.settings{display:flex;flex-direction:column;gap:14px}
+.settings h1{margin:0;font-family:var(--serif);font-size:32px;font-weight:400;letter-spacing:-.4px}
+.setting{padding:16px;display:flex;flex-direction:column;gap:10px}
+.setting h2{margin:0;font-family:var(--label);font-size:16px;font-weight:600}
+.setting p{margin:0;color:var(--ink-3);font-size:13px;line-height:1.5}
+.row-inline{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2)}
+.box{width:16px;height:16px;border-radius:4px;background:var(--accent-strong);color:#06110b;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.field{height:36px;border-radius:var(--r);border:1px solid #2c3830;background:rgba(0,0,0,.4);color:var(--ink);padding:0 10px;font-size:13px;width:100%;display:flex;align-items:center;font-family:var(--mono);letter-spacing:.2em}
+.backup-last{font-family:var(--mono);font-size:11px;color:var(--ink-3);line-height:1.5}.backup-last .ok{color:var(--accent-strong)}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;z-index:5;border-radius:14px;background:rgba(40,44,42,.96);padding:12px 14px 14px;box-shadow:0 -10px 50px rgba(0,0,0,.7);font-family:-apple-system,system-ui,sans-serif;color:#f2f2f2}
+.sheet .file{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sheet .ic{width:34px;height:40px;border-radius:5px;background:#e8ece9;color:#0a0e0b;font-family:var(--mono);font-size:9px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.sheet .fn{font-size:13px;font-weight:600}.sheet .fs{font-size:11px;color:#aaa}
+.apps{display:flex;gap:16px;padding:12px 2px 2px}.app{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:#ddd;width:58px;text-align:center}
+.app span{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.dim{position:absolute;inset:0;z-index:4;background:rgba(0,0,0,.45)}
+</style>
+<div class="sidebar"><span class="brand-mark">€</span><nav class="nav"><a>Budget</a><a>Quick add</a><a>Review</a><a>Groceries</a><a class="on">Settings</a></nav></div>
+<div class="main"><div class="settings"><h1>Settings</h1>
+<section class="glass setting"><h2>Your data</h2>
+<p>Your budget syncs, encrypted, between your devices. Save a copy somewhere you'll find it again, like iCloud Drive or Google Drive.</p>
+<label class="check"><span class="box">✓</span>Lock the file with a password</label>
+<span class="field">••••••••••</span>
+<p style="font-size:12px">Use a different password from your passphrase, and keep it in your password manager. Without it the file can't be opened.</p>
+<div class="row-inline"><button class="btn btn-primary">Save a backup…</button><button class="btn">Import JSON…</button></div>
+<span class="backup-last">Last backup on this phone: 28 Oct · 31 days ago · <span class="ok">locked</span></span>
+</section></div></div>
+<div class="dim"></div>
+<div class="sheet"><div class="file"><span class="ic">.json</span><div><div class="fn">coster-budget-2026-11-28.json</div><div class="fs">Locked · 48 KB</div></div></div>
+<div class="apps"><div class="app"><span style="background:#2f7ff5">☁︎</span>Save to Files</div><div class="app"><span style="background:#f4f4f4;color:#1f8f4e">▲</span>Drive</div><div class="app"><span style="background:#34c759">✉︎</span>Messages</div><div class="app"><span style="background:#555">⋯</span>More</div></div></div>
+<span class="callout" style="top:500px;left:20px">lock on by default in cloud mode</span>
+<span class="callout" style="top:535px;left:20px">system share sheet (phones)</span></body></html>

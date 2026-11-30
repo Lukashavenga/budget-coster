@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390,initial-scale=1">
+<title>Concept: change this month and later</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<style>
+/*BASE START*/
+/* Shared tokens copied from src/styles.css (inlined into each mockup by build.js). */
+:root{--bg:#050807;--ink:#e8ece9;--ink-2:#c5cdc7;--ink-3:#a3ada6;--muted:#7d8981;--rule:#232c26;--rule-2:#1c241f;--amber:#e0a458;--accent:#8fb8a0;--accent-strong:#6fbf92;
+--serif:'IvyPresto Display','Instrument Serif',Georgia,serif;--sans:Geist,'Instrument Sans',system-ui,sans-serif;--label:'Bricolage Grotesque',Geist,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:7px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:844px;width:390px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased;position:relative}
+.fog{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fog span{position:absolute;border-radius:50%}
+.fog .f1{left:-10%;top:-30%;width:70%;height:80%;background:#16301f;filter:blur(140px);opacity:.75}
+.fog .f2{right:-15%;top:25%;width:55%;height:70%;background:#0f2418;filter:blur(150px);opacity:.75}
+.fog .f3{left:30%;bottom:-35%;width:60%;height:60%;background:#1b2a21;filter:blur(160px);opacity:.75}
+.fog .v{inset:0;border-radius:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.glass{border-radius:var(--r);background:rgba(18,27,22,.42);border:1px solid rgba(170,200,180,.09);border-bottom:4px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -24px rgba(0,0,0,.9)}
+.btn{height:38px;padding:0 14px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);border-bottom:3px solid rgba(0,0,0,.6);background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-family:var(--sans)}
+.btn-sm{height:34px;padding:0 12px}
+.btn-primary{background:var(--ink);border:0;border-bottom:3px solid #a9b4ad;color:#0a0e0b;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.mono{font-family:var(--mono)}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--ink);border-bottom:3px solid #a9b4ad;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;color:#0a0e0b;flex:none}
+.privacy-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border-radius:6px;border:1px solid var(--rule);background:transparent;color:var(--ink-3);font-size:12px;white-space:nowrap}
+.nav-badge{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-strong);color:#06110b;font-family:var(--mono);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.new{position:absolute;z-index:9;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#0a0e0b;background:var(--accent-strong);border-radius:3px;padding:2px 5px}
+/* Phone top bar as in tonight's before shots (Shell at <=760px). */
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--rule-2);background:rgba(5,8,7,.6)}
+.top .brand-mark{width:28px;height:28px}
+.top .nav{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.top .nav span{padding:6px 9px;border-radius:6px;color:var(--ink-3);font-size:15px}
+.top .nav span.on{background:rgba(255,255,255,.06);color:var(--ink);font-weight:600}
+.pane{padding:16px;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.h1{margin:0;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;letter-spacing:-.6px}
+.notice{font-size:13px;color:var(--accent)}.notice.err{color:var(--amber)}
+.amber{color:var(--amber)}.accent{color:var(--accent-strong)}.muted{color:var(--muted)}
+.sel{height:34px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:13px;color:var(--ink-2)}
+.sel.sug{border-color:rgba(111,191,146,.45);color:var(--ink)}
+.sel::after{content:'▾';color:var(--muted);font-size:10px}
+.toggle{width:40px;height:24px;border-radius:12px;background:#2a332d;position:relative;flex:none}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#cfd6d1;transition:none}
+.toggle.on{background:var(--accent-strong)}.toggle.on::after{left:19px;background:#eef3ef}
+.card{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-family:var(--label);font-size:18px;font-weight:600}
+.card p{margin:0;color:var(--ink-3);font-size:13.5px;line-height:1.5}
+.callout{border:1px dashed rgba(111,191,146,.45);border-radius:var(--r);padding:10px 12px;font-size:12.5px;color:var(--ink-2);line-height:1.45;background:rgba(111,191,146,.05)}
+.callout.amber{border-color:rgba(224,164,88,.5);background:rgba(224,164,88,.06)}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:8px 16px 10px;background:linear-gradient(180deg,rgba(5,8,7,0),rgba(5,8,7,.96) 35%);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+
+/*BASE END*/
+.stat{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.stat .l{font-size:12.5px;color:var(--ink-3)}.stat .big{font-family:var(--serif);font-size:34px;line-height:1}.stat small{font-size:12px;color:var(--muted)}
+.tbl{padding:0}
+.th{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.grp{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--rule)}
+.grp .bar{width:5px;height:20px;border-radius:2px}
+.grp b{font-family:var(--label);font-size:17px;font-weight:600}.grp small{color:var(--muted);font-size:12.5px}
+.grp .v{margin-left:auto;font-family:var(--mono);font-size:15px}
+.ln{display:flex;justify-content:space-between;padding:8px 16px 8px 60px;font-size:14px;color:var(--ink-2)}
+.ln .v{font-family:var(--mono)}
+.ln.hl{background:rgba(111,191,146,.06)}
+.ln.hl .v{color:var(--ink)}
+.scope{margin:2px 12px 8px 48px;padding:10px 12px;border-radius:var(--r);border:1px solid rgba(111,191,146,.35);background:rgba(10,18,14,.8);display:flex;flex-direction:column;gap:8px}
+.scope p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.seg{display:flex;gap:6px}
+.seg span{flex:1;text-align:center;padding:8px 6px;border-radius:6px;border:1px solid rgba(170,200,180,.14);border-bottom-width:3px;font-size:12.5px;color:var(--ink-2);line-height:1.25}
+.seg span.on{background:var(--ink);color:#0a0e0b;border-color:var(--ink-2);font-weight:600}
+.seg span em{display:block;font-style:normal;font-family:var(--mono);font-size:10px;opacity:.7}
+</style></head><body>
+<div class="fog"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="v"></span></div>
+<div class="app">
+  <div class="top"><div class="brand-mark">€</div><div class="nav"><span class="on">Budget</span><span>Quick add</span><span>Revi</span></div>
+    <span class="privacy-btn">◉ In</span><span class="privacy-btn">◉ Out</span></div>
+  <div class="pane" style="gap:12px">
+    <section class="glass stat"><span class="l">Salary not yet planned</span><span class="big">€639</span><small>salary − plan</small></section>
+    <section class="glass tbl">
+      <div class="th"><span>GROUP / LINE</span><span>PLAN</span></div>
+      <div class="grp"><span class="muted">▸</span><span class="bar" style="background:#6fbf92"></span><b>Income</b><small>1 source</small><span class="v">€3.500</span></div>
+      <div class="grp"><span class="muted">▾</span><span class="bar" style="background:#6d8fd0"></span><b>Housing</b><small>7 lines</small><span class="v">€1.598</span></div>
+      <div class="ln hl"><span>Rent</span><span class="v">€1.253</span></div>
+      <div class="scope">
+        <p>Rent is now <b>€1.253</b> in December. January 2027 already has a plan (€1.200).</p>
+        <div class="seg"><span class="on">Only December<em>JAN STAYS €1.200</em></span><span>December and later<em>DEC + JAN → €1.253</em></span></div>
+      </div>
+      <div class="ln"><span>Internet</span><span class="v">€45</span></div>
+      <div class="ln"><span>Mobile</span><span class="v">€20</span></div>
+      <div class="ln"><span>Electricity</span><span class="v">€70</span></div>
+      <div class="ln"><span>Heating</span><span class="v">€60</span></div>
+      <div class="ln"><span>Water</span><span class="v">€20</span></div>
+      <div class="ln"><span>Insurance</span><span class="v">€130</span></div>
+      <div class="grp" style="border-bottom:0"><span class="muted">▸</span><span class="bar" style="background:#c9a25a"></span><b>Groceries</b><small>4 lines</small><span class="v">€490</span></div>
+    </section>
+  </div>
+</div>
+<div class="cap">Concept · after editing Rent, only when a later month exists</div>
+</body></html>

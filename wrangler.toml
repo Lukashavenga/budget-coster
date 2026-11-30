@@ -1,0 +1,21 @@
+# Cloudflare Pages project: static app from build/ plus Functions in functions/ (the data API).
+name = "coster-budget"
+compatibility_date = "2026-10-01"
+pages_build_output_dir = "build"
+
+# Your budget lives in one D1 (SQLite) row per signed-in email.
+[[d1_databases]]
+binding = "DB"
+database_name = "coster-budget"
+database_id = "20bd0c3f-dca9-471d-8f98-856888352420"
+migrations_dir = "migrations"
+
+[vars]
+# Sender of sign-in emails (Resend). The domain must be verified in Resend.
+EMAIL_FROM = "Coster Budget <login@coster.im>"
+
+# Secrets, set with `npx wrangler pages secret put <NAME> --project-name coster-budget` (never in this file):
+#   BETTER_AUTH_SECRET   random, 32+ characters; signs session cookies
+#   RESEND_API_KEY       sends sign-in emails
+#   TURNSTILE_SECRET_KEY bot check on "send code"
+# Local development uses .dev.vars instead (see .dev.vars.example).

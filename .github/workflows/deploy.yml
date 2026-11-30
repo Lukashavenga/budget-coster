@@ -1,0 +1,84 @@
+# Checks every change, gives each pull request its own preview, and ships main to production.
+#
+# - Pull request into main → typecheck + build, then a preview deploy at
+#   https://<branch>.coster-budget.pages.dev (the URL is in the run summary).
+# - Push to main (a merged PR) → typecheck + build, D1 migrations, production deploy.
+# - "Run workflow" button → same as a push, for whichever branch you pick.
+#
+# Needs two repository secrets to deploy (Settings → Secrets and variables → Actions); without them
+# it only typechecks and builds:
+#   CLOUDFLARE_API_TOKEN   token with "Cloudflare Pages: Edit" and "D1: Edit" on this account
+#   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account id
+name: Deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run per branch at a time; a newer push to a PR cancels its older preview run,
+# but a production deploy is never cut off halfway.
+concurrency:
+  group: deploy-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Branch Cloudflare files the deploy under: 'main' is production, anything else a preview.
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+      COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck and build the app
+        run: npm run build
+
+      - name: Typecheck the API functions
+        run: npm run typecheck:functions
+
+      # Copies without Cloudflare secrets (the public repo, forks) stop here: checked and built, not deployed.
+      - name: Check Cloudflare secrets are set
+        id: cf
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets: built and typechecked, deploy skipped."
+            echo "### Deploy skipped: add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository secrets to deploy." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Apply D1 migrations (production only)
+        if: steps.cf.outputs.ready == 'true' && env.BRANCH == 'main'
+        run: npx wrangler d1 migrations apply coster-budget --remote
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.cf.outputs.ready == 'true'
+        run: |
+          npx wrangler pages deploy \
+            --branch="$BRANCH" \
+            --commit-hash="$COMMIT" \
+            --commit-dirty=false | tee deploy.log
+          url=$(grep -oE 'https://[a-zA-Z0-9.-]+\.pages\.dev' deploy.log | tail -1)
+          if [ "$BRANCH" = "main" ]; then
+            echo "### Production deploy: https://coster-budget.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Preview deploy for \`$BRANCH\`: ${url:-see log}" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "This deploy: ${url:-see log} (commit ${COMMIT:0:7})" >> "$GITHUB_STEP_SUMMARY"

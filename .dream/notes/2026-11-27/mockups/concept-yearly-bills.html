@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=390">
+<title>Concept: yearly bills set aside</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style id="base">/*BASE START*/
+/* Shared tokens copied from src/styles.css (inlined into each mockup by build.js). */
+:root{--bg:#050807;--ink:#e8ece9;--ink-2:#c5cdc7;--ink-3:#a3ada6;--muted:#7d8981;--rule:#232c26;--rule-2:#1c241f;--amber:#e0a458;--accent:#8fb8a0;--accent-strong:#6fbf92;
+--serif:'IvyPresto Display','Instrument Serif',Georgia,serif;--sans:Geist,'Instrument Sans',system-ui,sans-serif;--label:'Bricolage Grotesque',Geist,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--r:7px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:844px;width:390px;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;-webkit-font-smoothing:antialiased;position:relative}
+.fog{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fog span{position:absolute;border-radius:50%}
+.fog .f1{left:-10%;top:-30%;width:70%;height:80%;background:#16301f;filter:blur(140px);opacity:.75}
+.fog .f2{right:-15%;top:25%;width:55%;height:70%;background:#0f2418;filter:blur(150px);opacity:.75}
+.fog .f3{left:30%;bottom:-35%;width:60%;height:60%;background:#1b2a21;filter:blur(160px);opacity:.75}
+.fog .v{inset:0;border-radius:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(0,0,0,.65) 100%)}
+.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+.glass{border-radius:var(--r);background:rgba(18,27,22,.42);border:1px solid rgba(170,200,180,.09);border-bottom:4px solid rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 48px -24px rgba(0,0,0,.9)}
+.btn{height:38px;padding:0 14px;border-radius:var(--r);border:1px solid rgba(170,200,180,.14);border-bottom:3px solid rgba(0,0,0,.6);background:rgba(255,255,255,.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);color:var(--ink);font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-family:var(--sans)}
+.btn-sm{height:34px;padding:0 12px}
+.btn-primary{background:var(--ink);border:0;border-bottom:3px solid #a9b4ad;color:#0a0e0b;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.mono{font-family:var(--mono)}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:var(--ink);border-bottom:3px solid #a9b4ad;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;color:#0a0e0b;flex:none}
+.privacy-btn{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 9px;border-radius:6px;border:1px solid var(--rule);background:transparent;color:var(--ink-3);font-size:12px;white-space:nowrap}
+.nav-badge{min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--accent-strong);color:#06110b;font-family:var(--mono);font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.new{position:absolute;z-index:9;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#0a0e0b;background:var(--accent-strong);border-radius:3px;padding:2px 5px}
+
+/*BASE END*/</style>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid rgba(170,200,180,.07);background:rgba(5,9,7,.45)}
+.top .t{font-family:var(--serif);font-size:20px}
+.top .t i{color:var(--ink-3)}
+.main{flex:1;overflow:hidden;padding:14px 12px 0;display:flex;flex-direction:column;gap:14px}
+.grp{padding:12px 14px 8px;display:flex;align-items:center;gap:10px}
+.grp b{font-family:var(--label);font-size:16px;font-weight:600}
+.grp .c{font-size:12px;color:var(--muted)}
+.grp .r{margin-left:auto;font-family:var(--mono)}
+.sw{width:6px;height:22px;border-radius:2px}
+.caret{color:var(--muted);font-size:11px;transform:rotate(90deg);display:inline-block}
+.lines{background:rgba(0,0,0,.28);border-top:1px solid var(--rule-2);padding:4px 0 8px}
+.line{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 14px 7px 44px;font-size:14px}
+.line .n{font-family:var(--label);color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.line .r{font-family:var(--mono);font-size:13px;text-align:right}
+.line .sub{grid-column:1/-1;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.tag{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#0a0e0b;background:#D9B45A;border-radius:3px;padding:1px 4px}
+.line.y{background:rgba(217,180,90,.05)}
+.track{grid-column:1/-1;height:4px;border-radius:2px;background:var(--rule);position:relative;margin-top:4px}
+.track .f{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--ink-2)}
+.panel{padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-family:var(--serif);font-weight:400;font-size:26px}
+.pot{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px}
+.pot .nm{font-family:var(--label);color:var(--ink-2)}
+.pot .am{font-family:var(--mono);font-size:12px;text-align:right}
+.pot .due{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.pot .track{margin-top:2px}
+.sum{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:10px;font-size:12px;color:var(--muted)}
+.sum b{font-family:var(--mono);color:var(--ink);font-weight:500}
+.sheet{padding:14px;display:flex;flex-direction:column;gap:10px;background:rgba(12,19,15,.92)}
+.seg{display:flex;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.seg span{flex:1;text-align:center;padding:7px 0;font-size:13px;color:var(--ink-3)}
+.seg span.on{background:var(--ink);color:#0a0e0b;font-weight:600}
+.f2{display:flex;gap:8px}
+.field{height:34px;border-radius:var(--r);border:1px solid var(--rule);background:rgba(0,0,0,.25);display:flex;align-items:center;padding:0 10px;font-size:13px;flex:1}
+</style></head>
+<body><div class="fog"><span class="f1"></span><span class="f2"></span><span class="f3"></span><span class="v"></span></div>
+<div class="app">
+  <div class="top"><span class="brand-mark">€</span><span class="t">December <i>2026</i></span></div>
+  <div class="main">
+    <div class="glass" style="padding:0">
+      <div class="grp"><span class="caret">▸</span><span class="sw" style="background:#6E9BD1"></span><b>Housing</b><span class="c">8 lines</span><span class="r">€1.577</span></div>
+      <div class="lines">
+        <div class="line"><span class="n">Rent</span><span class="r">€1.200</span></div>
+        <div class="line"><span class="n">Electricity</span><span class="r">€70</span></div>
+        <div class="line y"><span class="n">Water board tax <span class="tag">yearly</span></span><span class="r">€32</span>
+          <span class="sub">€384 due in April · €256 set aside</span><span class="track"><span class="f" style="width:66.7%"></span></span></div>
+        <div class="line y"><span class="n">Contents insurance <span class="tag">yearly</span></span><span class="r">€18</span>
+          <span class="sub">€216 due in February · €180 set aside</span><span class="track"><span class="f" style="width:83.3%"></span></span></div>
+      </div>
+    </div>
+    <div class="glass panel">
+      <h2>Set aside for yearly bills</h2>
+      <div class="pot"><span class="nm">Contents insurance</span><span class="am">€180 / €216</span><span class="due">due Feb · 2 months to go</span><span></span><span class="track"><span class="f" style="width:83.3%"></span></span></div>
+      <div class="pot"><span class="nm">Water board tax</span><span class="am">€256 / €384</span><span class="due">due Apr · 4 months to go</span><span></span><span class="track"><span class="f" style="width:66.7%"></span></span></div>
+      <div class="sum"><span>Planned this month</span><b>€50</b><span>Held so far</span><b>€436</b></div>
+    </div>
+    <div class="glass sheet">
+      <div class="eyebrow" style="font-size:11px">Water board tax · how often?</div>
+      <div class="seg"><span>Monthly</span><span class="on">Once a year</span></div>
+      <div class="f2"><span class="field mono">€384</span><span class="field">due in April</span></div>
+      <div style="font-size:12px;color:var(--ink-3)">Plans <b class="mono" style="color:var(--ink)">€32</b> a month. When the bill lands, it comes out of what's set aside, not out of April.</div>
+    </div>
+  </div>
+</div>
+<span class="new" style="right:12px;top:52px">concept · example figures</span>
+</body></html>

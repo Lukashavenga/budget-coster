@@ -1,0 +1,9 @@
+﻿node_modules/
+build/
+dist/
+.claude/settings.local.json
+
+imports/
+.dev.vars
+.wrangler/
+build-demo/

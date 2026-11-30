@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#a9b4ad"/>
+  <rect width="64" height="57" rx="14" fill="#e8ece9"/>
+  <text x="32" y="30" text-anchor="middle" dominant-baseline="central" font-family="'Geist Mono', Consolas, 'DejaVu Sans Mono', monospace" font-weight="700" font-size="40" fill="#0a0e0b">€</text>
+</svg>
