@@ -1,8 +1,9 @@
 import type { BankTxn } from './types';
 import { parseAmount } from './format';
+import { readXlsx } from './xlsx';
 
 /**
- * Reads bank CSV exports into BankTxn rows. Columns are found by header name, so it copes with
+ * Reads bank exports (CSV, Excel .xlsx, or a Revolut PDF statement) into BankTxn rows. Columns are found by header name, so it copes with
  * bunq's and Revolut's layouts (and most other banks' CSVs) without a fixed column order.
  *
  * bunq:    "Date";"Interest Date";"Amount";"Account";"Counterparty";"Name";"Description"   (amounts like -12,50)
@@ -87,8 +88,41 @@ function col(header: string[], ...names: string[]): number {
   return -1;
 }
 
+const DATE_COLS = ['Date', 'Datum', 'Transaction Date', 'Booking Date', 'Boekdatum'];
+const AMOUNT_COLS = ['Amount', 'Bedrag', 'Amount (EUR)', 'Bedrag (EUR)'];
+
+/** Picks the reader from the file's first bytes, not its name: CSV/text, Excel .xlsx, or PDF. */
+export async function parseBankFile(file: File): Promise<ParseResult> {
+  const buf = await file.arrayBuffer();
+  const head = new Uint8Array(buf, 0, Math.min(8, buf.byteLength));
+  const starts = (...b: number[]) => b.every((x, i) => head[i] === x);
+  if (starts(0x25, 0x50, 0x44, 0x46)) { // %PDF
+    const { pdfItems, revolutPdfTable } = await import('./pdfStatement');
+    let pages: Awaited<ReturnType<typeof pdfItems>>;
+    try { pages = await pdfItems(buf); }
+    catch { throw new Error(`Couldn't open ${file.name} as a PDF. Try the Excel or CSV export instead.`); }
+    return parseBankRows(revolutPdfTable(pages, file.name), file.name);
+  }
+  if (starts(0xd0, 0xcf, 0x11, 0xe0)) { // old binary .xls
+    throw new Error(`${file.name} is an old Excel (.xls) file. Open it in Excel and save it as .xlsx or CSV, then import that.`);
+  }
+  if (starts(0x50, 0x4b, 0x03, 0x04)) { // zip → .xlsx
+    let rows: string[][];
+    try { rows = await readXlsx(buf); }
+    catch { throw new Error(`Couldn't read ${file.name} as an Excel workbook. Try the CSV export instead.`); }
+    return parseBankRows(rows, file.name);
+  }
+  return parseBankCsv(new TextDecoder().decode(buf), file.name);
+}
+
 export function parseBankCsv(text: string, fileName = ''): ParseResult {
-  const rows = parseCsv(text);
+  return parseBankRows(parseCsv(text), fileName);
+}
+
+export function parseBankRows(table: string[][], fileName = ''): ParseResult {
+  // Spreadsheets sometimes have a title or account block above the column headers.
+  const start = table.slice(0, 20).findIndex((h) => col(h, 'Started Date', 'Completed Date', ...DATE_COLS) >= 0 && col(h, ...AMOUNT_COLS) >= 0);
+  const rows = start > 0 ? table.slice(start) : table;
   if (rows.length < 2) throw new Error(`${fileName || 'That file'} has no transactions in it.`);
   const header = rows[0];
   const isRevolut = col(header, 'Started Date') >= 0 && col(header, 'State') >= 0;
@@ -97,10 +131,10 @@ export function parseBankCsv(text: string, fileName = ''): ParseResult {
   const isBunq = !isRevolut && !isIng && (col(header, 'Interest Date') >= 0 || (col(header, 'Counterparty') >= 0 && col(header, 'Name') >= 0));
   const bank = isRevolut ? 'revolut' : isIng ? 'ing' : isBunq ? 'bunq' : 'csv';
 
-  const iDate = isRevolut ? col(header, 'Completed Date', 'Started Date') : col(header, 'Date', 'Datum', 'Transaction Date', 'Booking Date', 'Boekdatum');
-  const iAmount = col(header, 'Amount', 'Bedrag', 'Amount (EUR)', 'Bedrag (EUR)');
+  const iDate = isRevolut ? col(header, 'Completed Date', 'Started Date') : col(header, ...DATE_COLS);
+  const iAmount = col(header, ...AMOUNT_COLS);
   if (iDate < 0 || iAmount < 0) {
-    throw new Error(`Couldn't find date and amount columns in ${fileName || 'that file'}. Is it a bunq, ING or Revolut CSV export?`);
+    throw new Error(`Couldn't find date and amount columns in ${fileName || 'that file'}. Is it a bunq, ING or Revolut export?`);
   }
   const iFee = col(header, 'Fee');
   const iCur = col(header, 'Currency', 'Valuta');
