@@ -4,7 +4,7 @@ import { monthKeyForDate, monthLabel } from '../lib/cycle';
 import { eur, uid } from '../lib/format';
 import { SWATCHES } from '../lib/seed';
 import { haptic } from '../lib/haptics';
-import { parseBankCsv } from '../lib/bankParse';
+import { parseBankFile } from '../lib/bankParse';
 import { acceptItem, detectNoise, detectTransfers, planForMonth, suggest, type Suggestion } from '../lib/bankMatch';
 import type { BankTxn, MonthKey } from '../lib/types';
 import { LinePicker, type NewTarget } from '../components/LinePicker';
@@ -87,7 +87,7 @@ export function ReviewPage() {
     let all: BankTxn[] = [];
     try {
       for (const f of Array.from(files)) {
-        const res = parseBankCsv(await f.text(), f.name);
+        const res = await parseBankFile(f);
         if (res.bank === 'csv' && res.allIn && !window.confirm(
           `Every row in ${f.name} is money in. Some banks keep the sign in a separate column, so the payments may be read as income. Import anyway?`,
         )) { parts.push(`${f.name}: not imported`); continue; }
@@ -152,7 +152,7 @@ export function ReviewPage() {
         </div>
         <div className="actions">
           <button className="btn" onClick={() => fileRef.current?.click()}>Import bank export…</button>
-          <input ref={fileRef} type="file" accept=".csv,.txt,text/csv" multiple hidden onChange={(e) => { if (e.target.files?.length) onFiles(e.target.files); e.target.value = ''; }} />
+          <input ref={fileRef} type="file" accept=".csv,.txt,text/csv,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.pdf,application/pdf" multiple hidden onChange={(e) => { if (e.target.files?.length) onFiles(e.target.files); e.target.value = ''; }} />
           {tab === 'new' && ready.length > 0 && (
             <button className="btn btn-primary" onClick={() => accept(ready)}>Confirm {ready.length} suggested</button>
           )}
